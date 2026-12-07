@@ -7,7 +7,7 @@ import { addLava, moltenMaterial } from '../shaders'
 import { S, asset, smooth, range, lerp, clamp } from '../store'
 import { VOLCANO_PARTS, ERUPTION_STAGES } from '../../data/content'
 
-const W = 10, EX = 1.3, DEPTH = 2.6
+const W = 10, EX = 1.3, DEPTH = 6
 
 // ---------- smoke / ash plume ----------
 let _smokeTex
@@ -152,7 +152,7 @@ function Interior({ geo, summit, show, stage, active }) {
   const chamberY = -1.55
   const conduitGeo = useMemo(() => {
     const h = sy - chamberY - 0.2
-    const g = new THREE.PlaneGeometry(0.11, h, 1, 60)
+    const g = new THREE.PlaneGeometry(0.08, h, 1, 60)
     g.translate(0, h / 2, 0)
     const p = g.attributes.position
     for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + Math.sin(p.getY(i) * 2.2) * 0.04)
@@ -246,8 +246,8 @@ function VolcanoInner({ data, map, lavaMap }) {
       const n = VOLCANO_PARTS.length, i = Math.min(n - 1, Math.floor(range(p, 0.12, 1) * n))
       act = VOLCANO_PARTS[i].key
       az = 0.12 + S.yaw * 0.6 + Math.sin(t * 0.1) * 0.05
-      el = act === 'ash' ? 0.32 : act === 'chamber' ? 0.02 : 0.16
-      dist = act === 'chamber' || act === 'conduit' ? 5.2 : act === 'ash' ? 8 : 6.4
+      el = act === 'ash' ? 0.32 : act === 'chamber' ? 0.12 : 0.18
+      dist = act === 'chamber' || act === 'conduit' ? 6.2 : act === 'ash' ? 8.5 : 6.8
       const tp = parts[act] || [summit.x, 0.8, summit.z + 1.3]
       look.set(summit.x, tp[1], tp[2])
       lava = 1; pw = 0.55
@@ -303,8 +303,8 @@ function VolcanoInner({ data, map, lavaMap }) {
         <planeGeometry args={[W, W]} />
         <meshStandardMaterial color="#1d3346" roughness={0.25} metalness={0.2} transparent opacity={0.0} />
       </mesh>
-      <mesh position={[0, -3.07, 0]} material={baseMat}>
-        <boxGeometry args={[W - 0.01, 6, W - 0.01]} />
+      <mesh position={[0, -DEPTH / 2 - 0.04, 0]} material={baseMat}>
+        <boxGeometry args={[W - 0.02, DEPTH - 0.04, W - 0.02]} />
       </mesh>
       <pointLight ref={craterLight} position={[summit.x, summit.y + 0.3, summit.z]} color="#ff6a2a" distance={5} decay={1.5} />
       <Plume origin={summit} power={power} />

@@ -62,8 +62,7 @@ export default function Layers() {
   })
   return (
     <>
-      <color attach="background" args={['#070606']} />
-      <Stars radius={60} depth={40} count={3000} factor={2} saturation={0} fade speed={0.2} />
+      <color attach="background" args={['#f1ebe1']} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 2, 4]} intensity={2} />
       <group ref={g}>

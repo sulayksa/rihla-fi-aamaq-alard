@@ -3,7 +3,7 @@ import { useLoader } from '@react-three/fiber'
 import { asset } from './store'
 
 const tl = () => new THREE.TextureLoader()
-export const EARTH = ['tex/earth_atmos_2048.jpg', 'tex/earth_lights_2048.png', 'tex/earth_specular_2048.jpg', 'tex/earth_clouds.jpg'].map(asset)
+export const EARTH = ['tex/earth_atmos_2048.jpg', 'tex/earth_lights.jpg', 'tex/earth_specular_2048.jpg', 'tex/earth_clouds.jpg'].map(asset)
 
 export function useEarthTextures() {
   const [day, night, spec, clouds] = useLoader(THREE.TextureLoader, EARTH)

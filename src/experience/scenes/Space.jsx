@@ -43,8 +43,7 @@ export default function Space() {
   })
   return (
     <>
-      <color attach="background" args={['#050506']} />
-      <Stars radius={60} depth={40} count={4000} factor={2.2} saturation={0} fade speed={0.3} />
+      <color attach="background" args={['#f1ebe1']} />
       <Globe globeRef={g} />
     </>
   )

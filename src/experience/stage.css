@@ -1,5 +1,5 @@
-.stage { position: fixed; inset: 0; z-index: 0; background: #0b0a09; touch-action: pan-y; transition: opacity .6s; }
+.stage { position: fixed; inset: 0; z-index: 0; background: #f1ebe1; touch-action: pan-y; transition: opacity .6s; }
 .stage.off { opacity: 0; pointer-events: none; }
 .stage canvas { display: block; }
-.veil { position: absolute; inset: 0; background: #0b0a09; opacity: 0; pointer-events: none; }
-.scene-label { display: block; white-space: nowrap; font: 500 13.5px var(--f-body); color: #f4efe6; background: rgba(18,16,16,.72); padding: 6px 12px; border-left: 2px solid #d9481c; border-right: 0; transition: opacity .5s; opacity: 0; letter-spacing: 0; }
+.veil { position: absolute; inset: 0; background: #f1ebe1; opacity: 0; pointer-events: none; }
+.scene-label { display: block; white-space: nowrap; font: 500 13.5px var(--f-body); color: #1a1715; background: rgba(250,247,241,.94); padding: 6px 12px; border-inline-start: 2px solid #d9481c; box-shadow: 0 6px 20px -8px rgba(26,23,21,.35); transition: opacity .5s; opacity: 0; letter-spacing: 0; }

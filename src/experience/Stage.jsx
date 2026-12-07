@@ -8,10 +8,6 @@ import Types from './scenes/Types'
 import Quake from './scenes/Quake'
 import Plates from './scenes/Plates'
 import { S, clamp, asset } from './store'
-import * as THREE from 'three'
-import { useLoader } from '@react-three/fiber'
-import { loadTerrain } from './terrain'
-import { EARTH } from './assets'
 import './stage.css'
 
 function Ticker() {
@@ -26,21 +22,10 @@ function Ticker() {
 
 const SCENES = { space: Space, layers: Layers, volcano: Volcano, types: Types, quake: Quake, plates: Plates }
 
-// warm the caches so later chapters appear instantly
-const TEX = ['terrain/mayon.jpg', 'terrain/mayon_lava.png', 'terrain/maunaloa.jpg', 'terrain/spcrater.jpg', 'terrain/fuji.jpg',
-  'tex/dark_rock_02_diff.jpg', 'tex/dark_rock_02_nor_gl.jpg', 'tex/cliff_side_diff.jpg', 'tex/cliff_side_nor_gl.jpg', 'tex/aerial_rocks_02_diff.jpg', 'tex/aerial_rocks_02_nor_gl.jpg'].map(asset)
-let warmed = false
-function warm() {
-  if (warmed) return; warmed = true
-  useLoader.preload(THREE.TextureLoader, EARTH)
-  setTimeout(() => {
-    for (const n of ['mayon', 'maunaloa', 'spcrater', 'fuji']) loadTerrain(n)
-    for (const t of TEX) useLoader.preload(THREE.TextureLoader, t)
-  }, 1500)
-}
+import { startPreload } from './preload'
 
 export default function Stage({ scene }) {
-  warm()
+  startPreload()
   const veil = useRef()
   const wrap = useRef()
   useEffect(() => {
@@ -78,10 +63,10 @@ export default function Stage({ scene }) {
       >
         <Ticker />
         <Suspense fallback={null}>
-          {Scene && <Scene key={scene} />}
+          {Scene && <Suspense key={scene} fallback={null}><Scene /></Suspense>}
           <EffectComposer multisampling={0} disableNormalPass>
-            <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.95} luminanceSmoothing={0.2} radius={0.7} />
-            <Vignette offset={0.25} darkness={0.55} />
+            <Bloom mipmapBlur intensity={0.85} luminanceThreshold={1.05} luminanceSmoothing={0.15} radius={0.7} />
+            <Vignette offset={0.35} darkness={0.22} />
           </EffectComposer>
         </Suspense>
       </Canvas>
