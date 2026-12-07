@@ -7,8 +7,17 @@ export function loadTerrain(name) {
   if (cache[name]) return cache[name]
   const p = Promise.all([
     fetch(asset(`terrain/${name}.json`)).then((r) => r.json()),
-    fetch(asset(`terrain/${name}.bin`)).then((r) => r.arrayBuffer()),
-  ]).then(([meta, buf]) => ({ meta, h: new Uint16Array(buf) }))
+    fetch(asset(`terrain/${name}_h.png`)).then((r) => r.blob()).then((b) => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })),
+  ]).then(([meta, bmp]) => {
+    // heights are stored losslessly in a PNG: 16-bit value = R * 256 + G
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height
+    const g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' })
+    g.drawImage(bmp, 0, 0)
+    const d = g.getImageData(0, 0, c.width, c.height).data
+    const h = new Uint16Array(c.width * c.height)
+    for (let i = 0; i < h.length; i++) h[i] = (d[i * 4] << 8) | d[i * 4 + 1]
+    return { meta, h }
+  })
   cache[name] = p
   return p
 }
