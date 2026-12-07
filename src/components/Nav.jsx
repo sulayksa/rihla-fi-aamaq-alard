@@ -16,11 +16,14 @@ export default function Nav() {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
-    }, { rootMargin: '-40% 0px -55% 0px' })
-    NAV.forEach(({ id }) => { const el = document.getElementById(id); if (el) io.observe(el) })
-    return () => { window.removeEventListener('scroll', onScroll); io.disconnect() }
+    const pick = () => {
+      let cur = NAV[0].id
+      for (const { id } of NAV) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.45) cur = id }
+      setActive((a) => (a === cur ? a : cur))
+    }
+    pick()
+    window.addEventListener('scroll', pick, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('scroll', pick) }
   }, [])
 
   const go = (id) => { setOpen(false); scrollToId(id) }

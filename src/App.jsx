@@ -1,34 +1,29 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
-import Hero from './sections/Hero'
-import Earth from './sections/Earth'
-import Volcanoes from './sections/Volcanoes'
-import Earthquakes from './sections/Earthquakes'
-import Plates from './sections/Plates'
-import Safety from './sections/Safety'
-import Facts from './sections/Facts'
-import Quiz from './sections/Quiz'
-import Gallery from './sections/Gallery'
-import Footer, { References } from './sections/Footer'
+import Stage from './experience/Stage'
+import Story, { QuakeStory, PlatesStory } from './experience/Story'
+import { VolcanoMore, Measure, Safety, Facts, Quiz, Gallery, Footer } from './sections/Museum'
+import { useScrollDirector } from './experience/useScrollDirector'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 export default function App() {
   useSmoothScroll()
+  const { scene } = useScrollDirector()
   return (
     <MotionConfig reducedMotion="user">
+      <Stage scene={scene} />
       <Nav />
       <main>
-        <Hero />
-        <Earth />
-        <Volcanoes />
-        <Earthquakes />
-        <Plates />
+        <Story />
+        <VolcanoMore />
+        <QuakeStory />
+        <Measure />
+        <PlatesStory />
         <Safety />
         <Facts />
         <Quiz />
         <Gallery />
-        <References />
       </main>
       <Footer />
     </MotionConfig>

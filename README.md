@@ -10,12 +10,18 @@ npm run build        # بناء موقع عادي في مجلد dist
 npm run build:single # بناء ملف HTML واحد مستقل في dist (يمكن فتحه بلا خادم)
 ```
 
+## التجربة
+موقع سينمائي يتحرك بالتمرير: من الأرض في الفضاء، إلى داخل طبقاتها، ثم الغوص نحو بركان مايون الحقيقي في الفلبين وشقّه من الداخل، فأشكال البراكين (ماونا لوا، فوهة SP، جبل فوجي)، ثم الزلازل والصفائح.
+
+المجسمات مبنية من بيانات ارتفاعات حقيقية (AWS Terrain Tiles) وصور أقمار صناعية (Sentinel‑2 cloudless من EOX، وEsri لفوهة SP)، والكرة الأرضية من صور ناسا. صور المعرض من USGS وNASA (ملكية عامة)، وخامات الصخور من Poly Haven (CC0).
+
 ## التقنيات
-React 18 + Vite، Three.js عبر React Three Fiber و Drei، Framer Motion، Lenis للتمرير الناعم، Lucide للأيقونات، CSS Modules.
+React 18 + Vite، Three.js عبر React Three Fiber و Drei و postprocessing (Bloom)، Framer Motion، Lenis للتمرير الناعم.
 
 ## تنظيم الملفات
 - `src/data/content.js` — كل المحتوى العلمي، أسئلة الاختبار، والمراجع (عدّلي النصوص من هنا).
-- `src/three/` — المجسمات ثلاثية الأبعاد (البركان، مقطع الأرض، الكرة والصفائح، محاكاة الحدود).
-- `src/sections/` — أقسام الموقع، ولكل قسم ملف تنسيق `.module.css`.
+- `src/experience/` — المسرح ثلاثي الأبعاد الثابت، ومشاهده في `scenes/`، ونصوص الرحلة في `Story.jsx`.
+- `src/sections/Museum.jsx` — الأقسام العادية: السلامة، الحقائق، الاختبار، المعرض، المراجع.
+- `public/terrain`, `public/tex`, `public/photos` — البيانات والخامات والصور.
 - `src/components/` — شريط التنقل ومكونات مشتركة.
 - `src/data/plateSteps.json` — حدود الصفائح من نموذج Bird (2003) PB2002.
