@@ -1,0 +1,4 @@
+.wrap { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 32px; max-width: 760px; }
+.n { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-100); color: var(--rose-600); font-family: var(--f-display); font-weight: 700; font-size: 18px; }
+.title { font-size: clamp(25px, 2.8vw, 34px); margin-bottom: 8px; }
+.text { color: var(--ink-2); font-size: 17px; }
